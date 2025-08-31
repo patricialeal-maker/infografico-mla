@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Venta de Libros - Mercado Libre Argentina</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <header class="bg-[#012622] text-white p-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2">Radiografía del Lector Argentino</h1>
+        <p class="text-lg text-[#82DDF0]">Un Análisis de las Ventas de Libros en Mercado Libre Argentina (MLA)</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-center">
+             <div class="bg-white rounded-lg shadow-xl p-6">
+                <h2 class="text-lg font-semibold text-gray-600">Facturación (GMV 3 Meses)</h2>
+                <p class="text-5xl font-extrabold text-[#00A6FB]">ARS 155M</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-xl p-6">
+                <h2 class="text-lg font-semibold text-gray-600">Unidades Vendidas (3 Meses)</h2>
+                <p class="text-5xl font-extrabold text-[#00A6FB]">4.877</p>
+            </div>
+             <div class="bg-white rounded-lg shadow-xl p-6">
+                <h2 class="text-lg font-semibold text-gray-600">Títulos Únicos Analizados</h2>
+                <p class="text-5xl font-extrabold text-[#00A6FB]">1.500</p>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+
+            <section class="bg-white rounded-lg shadow-xl p-6 lg:col-span-3">
+                <h2 class="text-2xl font-bold text-[#012622] mb-4">El Dominio de la No Ficción</h2>
+                <p class="text-gray-600 mb-6">El mercado de libros en Argentina está claramente impulsado por el contenido de no ficción. Los géneros de Autoayuda y Finanzas representan casi el 50% de la facturación total, mostrando un fuerte interés del consumidor en el desarrollo personal y profesional.</p>
+                <div class="chart-container h-72 md:h-80">
+                    <canvas id="genreDistributionChart"></canvas>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-lg shadow-xl p-6 lg:col-span-2">
+                <h2 class="text-2xl font-bold text-[#012622] mb-4">Ranking de Autores</h2>
+                <p class="text-gray-600 mb-6">Autores de best-sellers internacionales y locales lideran el ranking de facturación, consolidando su influencia en el mercado. Morgan Housel se destaca con su éxito "La Psicología del Dinero".</p>
+                 <div class="chart-container">
+                    <canvas id="authorRankingChart"></canvas>
+                </div>
+            </section>
+            
+            <section class="bg-white rounded-lg shadow-xl p-6 md:p-8 lg:col-span-5">
+                <h2 class="text-2xl font-bold text-[#012622] mb-2 text-center">Los Motores de Venta: Best-Sellers</h2>
+                <p class="text-gray-600 mb-8 text-center max-w-3xl mx-auto">El Principio de Pareto (80/20) es evidente: un número muy reducido de títulos genera una porción desproporcionada de los ingresos. Los 5 libros más vendidos generaron el 21.5% de toda la facturación, a pesar de ser solo el 0.3% del catálogo.</p>
+                 <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="p-4 font-semibold text-gray-700">#</th>
+                                <th class="p-4 font-semibold text-gray-700">Título</th>
+                                <th class="p-4 font-semibold text-gray-700">Autor</th>
+                                <th class="p-4 font-semibold text-gray-700 text-right">GMV (3 Meses)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-4 font-bold text-[#00A6FB]">1</td>
+                                <td class="p-4">La Psicología Del Dinero</td>
+                                <td class="p-4 text-gray-600">Morgan Housel</td>
+                                <td class="p-4 text-right font-semibold">ARS 10.0M</td>
+                            </tr>
+                            <tr class="border-b bg-gray-50">
+                                <td class="p-4 font-bold text-[#00A6FB]">2</td>
+                                <td class="p-4">El Duelo</td>
+                                <td class="p-4 text-gray-600">Gabriel Rolón</td>
+                                <td class="p-4 text-right font-semibold">ARS 8.4M</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-4 font-bold text-[#00A6FB]">3</td>
+                                <td class="p-4">Hábitos Atómicos</td>
+                                <td class="p-4 text-gray-600">James Clear</td>
+                                <td class="p-4 text-right font-semibold">ARS 2.9M</td>
+                            </tr>
+                             <tr class="border-b bg-gray-50">
+                                <td class="p-4 font-bold text-[#00A6FB]">4</td>
+                                <td class="p-4">El Sutil Arte De Que (Casi Todo) Te Importe...</td>
+                                <td class="p-4 text-gray-600">Mark Manson</td>
+                                <td class="p-4 text-right font-semibold">ARS 2.7M</td>
+                            </tr>
+                             <tr class="border-b">
+                                <td class="p-4 font-bold text-[#00A6FB]">5</td>
+                                <td class="p-4">Deja de Ser Tú</td>
+                                <td class="p-4 text-gray-600">Joe Dispenza</td>
+                                <td class="p-4 text-right font-semibold">ARS 2.6M</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <section class="bg-[#012622] text-white rounded-lg shadow-xl p-6 md:p-8 lg:col-span-5">
+                <h2 class="text-3xl font-bold text-center mb-2">Oportunidades Estratégicas</h2>
+                <p class="text-center text-[#82DDF0] mb-8 max-w-3xl mx-auto">Los datos señalan un camino claro para capitalizar las tendencias del mercado y maximizar el crecimiento en la categoría de libros.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="bg-[#00A6FB] p-6 rounded-lg">
+                        <span class="text-4xl">💡</span>
+                        <h3 class="font-bold text-lg text-white mt-2 mb-1">Enfoque en No Ficción</h3>
+                        <p class="text-sm text-gray-200">Priorizar la adquisición de catálogo y las campañas de marketing en los géneros de Autoayuda, Finanzas y Negocios para satisfacer la demanda principal.</p>
+                    </div>
+                    <div class="bg-[#00A6FB] p-6 rounded-lg">
+                         <span class="text-4xl">⭐</span>
+                        <h3 class="font-bold text-lg text-white mt-2 mb-1">Capitalizar Best-Sellers</h3>
+                        <p class="text-sm text-gray-200">Crear campañas destacadas y bundles promocionales para los títulos y autores de mayor rendimiento para maximizar su potencial de ingresos.</p>
+                    </div>
+                     <div class="bg-[#00A6FB] p-6 rounded-lg">
+                         <span class="text-4xl">🎓</span>
+                        <h3 class="font-bold text-lg text-white mt-2 mb-1">Explorar Nichos de Valor</h3>
+                        <p class="text-sm text-gray-200">Desarrollar el catálogo de contenido Escolar y de Derecho, ya que los datos muestran una demanda constante y una disposición a pagar por material especializado.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer class="text-center p-6 text-gray-500 text-sm">
+        <p>Análisis basado en el archivo Ventas_Books_MLA.csv. © 2025.</p>
+    </footer>
+
+    <script>
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            }
+                            return label;
+                        }
+                    }
+                }
+            }
+        };
+
+        const energeticPlayful = {
+            blue: '#00A6FB',
+            orange: '#F56416',
+            yellow: '#F8E14A',
+            dark: '#012622',
+            lightBlue: '#82DDF0'
+        };
+
+        const processLabel = (label) => {
+            if (label.length > 16) {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + ' ' + word).trim().length > 16) {
+                        lines.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                }
+                lines.push(currentLine.trim());
+                return lines;
+            }
+            return label;
+        };
+
+        const genreLabels = [
+            'Autoayuda', 
+            'Negocios, finanzas y economía', 
+            'Derecho, política y ciencias sociales', 
+            'Escolar', 
+            'Humanidades',
+            'Otros'
+        ];
+        
+        const processedGenreLabels = genreLabels.map(processLabel);
+
+        new Chart(document.getElementById('genreDistributionChart'), {
+            type: 'doughnut',
+            data: {
+                labels: processedGenreLabels,
+                datasets: [{
+                    label: '% del GMV Total',
+                    data: [35.3, 12.0, 8.7, 7.3, 5.3, 31.4],
+                    backgroundColor: [energeticPlayful.blue, energeticPlayful.orange, energeticPlayful.yellow, energeticPlayful.lightBlue, energeticPlayful.dark, '#cccccc'],
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    ...tooltipTitleCallback.plugins
+                }
+            }
+        });
+        
+        new Chart(document.getElementById('authorRankingChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Morgan Housel', 'Gabriel Rolón', 'Mark Manson', 'Pedro Brieger', 'Joe Dispenza'],
+                datasets: [{
+                    label: 'GMV (en Millones ARS)',
+                    data: [10.0, 8.4, 5.2, 3.5, 3.3],
+                    backgroundColor: [
+                        energeticPlayful.blue,
+                        energeticPlayful.lightBlue,
+                        energeticPlayful.orange,
+                        energeticPlayful.yellow,
+                        energeticPlayful.dark
+                    ],
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'GMV (Millones ARS)'
+                        }
+                    }
+                },
+                 plugins: {
+                    legend: {
+                        display: false
+                    },
+                    ...tooltipTitleCallback.plugins
+                }
+            }
+        });
+    </script>
+</body>
+</html>
